@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAGI - Sistema de Conferência de Sacas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">MAGI</span>
+      <div class="brand-text">
+        <span>SISTEMA DE</span>
+        <strong>CONFERÊNCIA DE SACAS</strong>
+      </div>
+    </div>
+
+    <div class="status-pills">
+      <span class="pill"><span class="dot"></span> MELCHIOR: OK</span>
+      <span class="pill"><span class="dot"></span> BALTHASAR: OK</span>
+      <span class="pill"><span class="dot"></span> CASPER: OK</span>
+    </div>
+
+    <div class="operator-info">
+      <span class="operator">OPERADOR: <strong>NERV-09</strong></span>
+      <span class="clock" id="clock">14:32</span>
+      <button class="logout-btn" title="Sair" aria-label="Sair">↪</button>
+    </div>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main class="container">
+
+    <section class="scanner-card">
+      <div class="hazard-bar"></div>
+      <h1 class="scanner-title">LEITURA DE CÓDIGO DE BARRAS</h1>
+
+      <form class="scanner-form" onsubmit="event.preventDefault();">
+        <div class="barcode-icon" aria-hidden="true"></div>
+        <input
+          type="text"
+          id="barcodeInput"
+          class="barcode-input"
+          value=""
+          placeholder="BIPE O CÓDIGO DA SACA..."
+          autofocus
+        />
+        <button type="submit" class="btn-primary">CONFERIR [ENTER]</button>
+      </form>
+
+      <!-- Feedback de conferência -->
+      <div class="alert-success">
+        <div class="alert-header">
+          <span class="check-icon">✓</span>
+          <strong>SACA CONFERIDA COM SUCESSO</strong>
+        </div>
+        <ul class="alert-details">
+          <li>SACA: SACA-2026-0042</li>
+          <li>ROTA: ROTA-SP-01 (Zona Sul)</li>
+          <li>VAGA: VAGA-01 (Doca Norte)</li>
+        </ul>
+      </div>
+
+      <p class="consensus-text">MAGI CONSENSUS: 3/3 APROVADO</p>
+    </section>
+
+    <!-- Cards inferiores -->
+    <section class="bottom-grid">
+
+      <article class="info-card">
+        <h2>VAGA ATUAL <span>→</span></h2>
+        <p class="card-highlight">VAGA-01 (Doca Norte)</p>
+        <p class="card-sub">Rota: ROTA-SP-01</p>
+      </article>
+
+      <article class="info-card">
+        <h2>PROGRESSO <span>→</span></h2>
+        <p class="card-highlight">142 / 160 Sacas (88%)</p>
+        <div class="progress-track">
+          <div class="progress-fill" style="width: 88%;"></div>
+        </div>
+      </article>
+
+      <article class="info-card">
+        <h2>ÚLTIMAS CONFERIDAS <span>→</span></h2>
+        <ul class="recent-list">
+          <li><span class="dot"></span> 14:31 - SACA-0042 [VAGA-01] - CONFERIDA</li>
+          <li><span class="dot"></span> 14:28 - SACA-0041 [VAGA-01] - CONFERIDA</li>
+          <li><span class="dot"></span> 14:25 - SACA-0040 [VAGA-01] - CONFERIDA</li>
+        </ul>
+      </article>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
